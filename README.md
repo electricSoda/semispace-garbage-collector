@@ -2,7 +2,7 @@
 
 ## What is this?
 
-For my 15-122 class, I was quite interested about garbage collection in interpreted languages, so I decided to build my own semispace garbage collector for an bytecode interpreter I made for the C0 language.
+For my 15-122 class, I was quite interested about garbage collection in interpreted languages, so I decided to build my own semispace garbage collector for an bytecode interpreter I made for the C0 language. I coded it entirely in the C language from scratch using only standard libraries. Unfortunately, due to the nature of the 15-122 class, I cannot publicly post my code, but I can provide a lot of the motivations for it and what I learned.
 
 Useful links: \
 https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals \
@@ -37,10 +37,13 @@ My initial idea (albeit very ambitious) was to create a generational garbage col
 <img width="506" height="256" alt="generational-gc" src="https://github.com/user-attachments/assets/373e9cca-4aed-4936-9075-18eea2d0b1de" /> \
 (Source: https://v8.dev/blog/orinoco-parallel-scavenger) \
 
-This would've been very cool to see the infant mortality hypothesis in action running on past coding assignments I had made. But 
+This would've been very cool to see the infant mortality hypothesis in action running on past coding assignments I had made. In addition, generational GC is at the forefront of modern lightning-fast garbage collectors like ZGC and Shenandoah. However, due to time constraints and me not understanding threading well enough in C, I decided to go with a traditional copying semispace garbage collector:
+<img width="701" height="463" alt="Two-space-copying-garbage-collection" src="https://github.com/user-attachments/assets/706c2081-5a10-429c-8676-c3b9598af380" /> \
+(Source: https://www.researchgate.net/figure/Two-space-copying-garbage-collection_fig1_2617075)
 
 
-# Lessons learned
+
+## Lessons learned
 - I got stuck for quite a bit on deciding how to actually allocate the memory
 - Can use mmap, but ultimately settled on xalloc for simplicity 
 - Forwarding pointers are a pain, because they take up so much room
@@ -57,7 +60,7 @@ This would've been very cool to see the infant mortality hypothesis in action ru
 - I had to implement a "backtracking" algorithm in order to update the copied/forwarded pointers after the first pass and sweep of copying
 - Also -- CONTRACTS ARE SO IMPORTANT, INCLUDING POST CONDITIONS. I only implemented preconditions because I was lazy, but that led to many stupid offset errors after I changed the data I was encoding
 
-# Things to improve
+## Things to improve
 - No support for tagged pointers right now, nor function pointers
 - Currently, we are hardcoding pointers by checking whether its size is `sizeof(void*)` which is 100% suboptimal and incorrect
    - We can add another byte to encode this information (I used to have this, but switched to encoding only the size of objects and omitted the bit marking an object as a pointer/non-pointer)
