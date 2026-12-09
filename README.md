@@ -45,7 +45,8 @@ I first spent a few hours on a whiteboard drawing out and fully getting into the
 <img width="4032" height="3024" alt="IMG_9820" src="https://github.com/user-attachments/assets/b9442517-1f93-4295-a6b6-2e05e63ab1c5" /> \
 
 It was really helpful to go through the entire process of a garbage collection cycle and visualize it on a whiteboard. Not only did it help me better abstract all of the garbage collection literature I had been reading, I also felt a lot more confident in my code once I started writing since I had planned everything out. Before writing Cheney's algorithm, I also white boarded and proved some loop invariants in order to ensure that my code was safe:
-
+<img width="4032" height="3024" alt="IMG_9854" src="https://github.com/user-attachments/assets/72efe02c-b2ef-423e-928f-72138326b9ac" />
+I was able to run the C0VM on past coding assignments that I coded and it worked! However, as one may expect, there were many, many, hurdles along the way, listed below in no particular order.
 
 
 ## Lessons learned
