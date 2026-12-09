@@ -35,14 +35,14 @@ Before getting started on choosing an architecture for my garbage collector, I d
 ## Proposed Architecture
 My initial idea (albeit very ambitious) was to create a generational garbage collector. It would've had the following architecture, with a copying GC for the young generation and a card-based system for the old generation:
 <img width="506" height="256" alt="generational-gc" src="https://github.com/user-attachments/assets/373e9cca-4aed-4936-9075-18eea2d0b1de" /> \
-(Source: https://v8.dev/blog/orinoco-parallel-scavenger) \
+(Source: https://v8.dev/blog/orinoco-parallel-scavenger) 
 
 This would've been very cool to see the infant mortality hypothesis in action running on past coding assignments I had made. In addition, generational GC is at the forefront of modern lightning-fast garbage collectors like ZGC and Shenandoah. However, due to time constraints and me not understanding threading well enough in C, I decided to go with a traditional copying semispace garbage collector:
-<img width="506" height="256" alt="Two-space-copying-garbage-collection" src="https://github.com/user-attachments/assets/706c2081-5a10-429c-8676-c3b9598af380" /> \
-(Source: https://www.researchgate.net/figure/Two-space-copying-garbage-collection_fig1_2617075) \
+<img width="506" height="256" alt="Two-space-copying-garbage-collection" src="https://github.com/user-attachments/assets/706c2081-5a10-429c-8676-c3b9598af380" /> 
+(Source: https://www.researchgate.net/figure/Two-space-copying-garbage-collection_fig1_2617075) 
 
 I first spent a few hours on a whiteboard drawing out and fully getting into the details of the implementation and overarching design of the code:
-<img width="4032" height="3024" alt="IMG_9820" src="https://github.com/user-attachments/assets/b9442517-1f93-4295-a6b6-2e05e63ab1c5" /> \
+<img width="4032" height="3024" alt="IMG_9820" src="https://github.com/user-attachments/assets/b9442517-1f93-4295-a6b6-2e05e63ab1c5" /> 
 
 It was really helpful to go through the entire process of a garbage collection cycle and visualize it on a whiteboard. Not only did it help me better abstract all of the garbage collection literature I had been reading, I also felt a lot more confident in my code once I started writing since I had planned everything out. Before writing Cheney's algorithm, I also white boarded and proved some loop invariants in order to ensure that my code was safe:
 <img width="4032" height="3024" alt="IMG_9854" src="https://github.com/user-attachments/assets/72efe02c-b2ef-423e-928f-72138326b9ac" />
