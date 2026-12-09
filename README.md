@@ -2,7 +2,7 @@
 
 ## What is this?
 
-For my 15-122 class, I was quite interested about garbage collection in interpreted languages, so I decided to build my own semispace garbage collector for an bytecode interpreter I made for the C0 language. I coded it entirely in the C language from scratch using only standard libraries. Unfortunately, due to the nature of the 15-122 class, I cannot publicly post my code, but I can provide a lot of the motivations for it and what I learned.
+While taking CMU's 15-122 class, I became quite interested in garbage collection, so I decided to build my own semispace garbage collector for an bytecode interpreter I made for the C0 language. I coded it entirely in the C language from scratch using only standard libraries. Unfortunately, due to the nature of the 15-122 class, I cannot publicly post my code, but I can provide a lot of the motivations for it and what I learned.
 
 Useful links: \
 https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals \
@@ -38,8 +38,13 @@ My initial idea (albeit very ambitious) was to create a generational garbage col
 (Source: https://v8.dev/blog/orinoco-parallel-scavenger) \
 
 This would've been very cool to see the infant mortality hypothesis in action running on past coding assignments I had made. In addition, generational GC is at the forefront of modern lightning-fast garbage collectors like ZGC and Shenandoah. However, due to time constraints and me not understanding threading well enough in C, I decided to go with a traditional copying semispace garbage collector:
-<img width="701" height="463" alt="Two-space-copying-garbage-collection" src="https://github.com/user-attachments/assets/706c2081-5a10-429c-8676-c3b9598af380" /> \
-(Source: https://www.researchgate.net/figure/Two-space-copying-garbage-collection_fig1_2617075)
+<img width="506" height="256" alt="Two-space-copying-garbage-collection" src="https://github.com/user-attachments/assets/706c2081-5a10-429c-8676-c3b9598af380" /> \
+(Source: https://www.researchgate.net/figure/Two-space-copying-garbage-collection_fig1_2617075) \
+
+I first spent a few hours on a whiteboard drawing out and fully getting into the details of the implementation and overarching design of the code:
+<img width="4032" height="3024" alt="IMG_9820" src="https://github.com/user-attachments/assets/b9442517-1f93-4295-a6b6-2e05e63ab1c5" /> \
+
+It was really helpful to go through the entire process of a garbage collection cycle and visualize it on a whiteboard. Not only did it help me better abstract all of the garbage collection literature I had been reading, I also felt a lot more confident in my code once I started writing since I had planned everything out. Before writing Cheney's algorithm, I also white boarded and proved some loop invariants in order to ensure that my code was safe:
 
 
 
