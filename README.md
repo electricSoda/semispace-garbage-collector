@@ -32,7 +32,7 @@ Before getting started on choosing an architecture for my garbage collector, I d
 - Tricolor GC 
 - Generational GC
 
-## Proposed Architecture
+## Proposed architecture
 My initial idea (albeit very ambitious) was to create a generational garbage collector. It would've had the following architecture, with a copying GC for the young generation and a card-based system for the old generation:
 <img width="506" height="256" alt="generational-gc" src="https://github.com/user-attachments/assets/373e9cca-4aed-4936-9075-18eea2d0b1de" /> \
 (Source: https://v8.dev/blog/orinoco-parallel-scavenger) 
